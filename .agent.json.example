@@ -1,0 +1,32 @@
+{
+  "provider": "anthropic",
+  "model": "claude-haiku-4-5-20251001",
+  "state_dir": ".agent-state",
+  "max_retries": 3,
+  "profile": {
+    "language": "go",
+    "style": "clean-architecture",
+    "constraints": [
+      "no global mutable state",
+      "errors must be wrapped with fmt.Errorf and %w",
+      "interfaces defined in consumer package"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "no bare fmt.Println in library code",
+      "severity": "warning",
+      "pattern": "fmt\\.Println"
+    },
+    {
+      "description": "errors must not be silently ignored",
+      "severity": "error",
+      "pattern": "_ = .*[Ee]rr"
+    },
+    {
+      "description": "no panic in library code",
+      "severity": "error",
+      "pattern": "\\bpanic\\("
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+agent
+*.exe
+.agent-state/
+.agent.json
+.env
